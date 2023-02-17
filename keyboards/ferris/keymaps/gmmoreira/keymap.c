@@ -1,0 +1,81 @@
+#include QMK_KEYBOARD_H
+
+// tap dance references
+// https://thomasbaart.nl/2018/12/13/qmk-basics-tap-dance/
+// https://docs.qmk.fm/#/feature_tap_dance?id=how-to-use
+
+enum {
+	TD_RESET = 0
+};
+
+void safe_reset(qk_tap_dance_state_t *state, void *user_data) {
+	if (state->count >= 5) {
+		// Reset the keyboard if you tap the key more than five times
+		reset_keyboard();
+	}
+	register_code(KC_TRNS);
+	reset_tap_dance(state);
+}
+
+// ACTION_TAP_DANCE_FN: calls the function with the final count of presses
+
+qk_tap_dance_action_t tap_dance_actions[] = {
+	[TD_RESET] = ACTION_TAP_DANCE_FN(safe_reset)
+};
+
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+	[0] = LAYOUT_split_3x5_2(
+			KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, 
+			LSFT_T(KC_A), LT(5,KC_S), LT(1,KC_D), LT(3,KC_F), KC_G, KC_H, LT(4,KC_J), LT(2,KC_K), LT(6,KC_L), LSFT_T(KC_SCLN), 
+			KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, 
+			KC_P0, KC_BSPC, LT(7,KC_SPC), LT(8, KC_P1)),
+
+	[1] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_WH_U, KC_BTN2, KC_TRNS, 
+			KC_TRNS, KC_BTN2, KC_NO, KC_BTN1, KC_TRNS, KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, KC_TRNS,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_WH_L, KC_WH_D, KC_WH_R, KC_TRNS,	
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS),
+
+	[2] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+			KC_LEFT, KC_UP, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_LGUI, KC_NO, LCTL(KC_LALT), LCA(KC_LSFT),
+			KC_TRNS, KC_HOME, KC_PGDN, KC_END, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_LSFT),
+
+	[3] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_UNDS, KC_PIPE, KC_QUOT, KC_6,
+			KC_CIRC, KC_ASTR, KC_AMPR, KC_NO, KC_TRNS, KC_HASH, KC_TILD, KC_SLSH, KC_DQUO, KC_DLR,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_MINS, KC_BSLS, KC_GRV, KC_COMM,
+			RGB_RMOD, KC_TRNS, KC_RALT, RGB_MOD),
+
+	[4] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_COLN, KC_LT, KC_GT, KC_SCLN, KC_TRNS, KC_TRNS, KC_MPLY, KC_TRNS, KC_TRNS,
+			KC_LCBR, KC_RCBR, KC_LPRN, KC_RPRN, KC_AT, KC_TRNS, KC_NO, KC_EQL, KC_PLUS, KC_PERC,
+			KC_TRNS, KC_EXLM, KC_LBRC, KC_RBRC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+			KC_VOLD, KC_MPRV, KC_MNXT, KC_VOLU),
+
+	[5] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F7, KC_F8, KC_F9, KC_F10,
+			KC_TRNS, KC_NO, LCTL(KC_LALT), KC_LALT, KC_TRNS, KC_TRNS, KC_F4, KC_F5, KC_F6, KC_F11,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F1, KC_F2, KC_F3, KC_F12,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS),
+
+	[6] = LAYOUT_split_3x5_2(
+			KC_PSLS, KC_7, KC_8, KC_9, KC_PPLS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+			KC_0, KC_1, KC_2, KC_3, KC_PMNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_TRNS,
+			KC_PAST, KC_4, KC_5, KC_6, KC_PEQL, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS),
+
+	[7] = LAYOUT_split_3x5_2(
+			KC_TRNS, KC_TRNS, KC_COLN, KC_ESC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_PRINT_SCREEN, KC_DEL,
+			KC_TRNS, KC_PERC, KC_SLSH, KC_ENT, KC_TRNS, DF(1), KC_LGUI, KC_TRNS, KC_TRNS, KC_LSFT,
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_EXLM, KC_TRNS, DF(0), KC_TRNS, KC_LALT, KC_LCTL, QK_BOOT,
+			KC_TRNS, KC_TAB, KC_NO, KC_TRNS),
+
+
+	[8] = LAYOUT_split_3x5_2(
+			KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0,
+			LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LGUI(KC_6), LGUI(KC_7), LGUI(KC_8), LGUI(KC_9), LGUI(KC_0),
+			LSG(KC_1), LSG(KC_2), LSG(KC_3), LSG(KC_4), LSG(KC_5), LSG(KC_6), LSG(KC_7), LSG(KC_8), LSG(KC_9), LSG(KC_0),
+			KC_TRNS, KC_TRNS, KC_TRNS, KC_NO)
+};

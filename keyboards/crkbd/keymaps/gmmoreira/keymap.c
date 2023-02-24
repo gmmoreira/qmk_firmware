@@ -19,6 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include QMK_KEYBOARD_H
 #include <stdio.h>
 
+// Layers
 #define L_QWERTY 0
 #define L_COLEMAK 1
 #define L_MOUSE 2
@@ -31,6 +32,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define L_NUMBERS_2 9
 #define L_CONFIG 10
 
+enum custom_keycodes { // Make sure have the awesome keycode ready
+    CTRL_C = SAFE_RANGE,
+    CTRL_V,
+};
+
+uint16_t rgb_timer;
+
+// clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_QWERTY] = LAYOUT_split_3x6_3(
         KC_TAB, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
@@ -81,9 +90,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI),
 
     [L_ADJUST] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_COLN, KC_ESC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_PRINT_SCREEN, KC_DEL, QK_BOOT,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_COLN, KC_ESC, KC_EXLM, KC_TRNS, KC_TRNS, KC_TRNS, KC_PRINT_SCREEN, KC_DEL, QK_BOOT,
         KC_TRNS, KC_TRNS, KC_PERC, KC_SLSH, KC_ENT, KC_TRNS, DF(L_COLEMAK), KC_LGUI, KC_TRNS, KC_TRNS, KC_LSFT, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_EXLM, KC_TRNS, DF(L_QWERTY), KC_TRNS, KC_LALT, KC_LCTL, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, CTRL_C, CTRL_V, KC_TRNS, DF(L_QWERTY), KC_TRNS, KC_LALT, KC_LCTL, KC_TRNS, KC_TRNS,
         KC_TRNS, MO(L_CONFIG), KC_TAB, KC_NO, KC_TRNS, KC_TRNS),
 
     [L_NUMBERS_2] = LAYOUT_split_3x6_3(
@@ -98,13 +107,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_SAD, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_NO, KC_TRNS, KC_TRNS, KC_NO, KC_TRNS)
 };
+// clang-format on
 
 #ifdef OLED_ENABLE
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
-  if (!is_keyboard_master()) {
-    return OLED_ROTATION_180;  // flips the display 180 degrees if offhand
-  }
-  return rotation;
+    if (!is_keyboard_master()) {
+        return OLED_ROTATION_180; // flips the display 180 degrees if offhand
+    }
+    return rotation;
 }
 
 void oled_render_layer_state(void) {
@@ -123,7 +133,7 @@ void oled_render_layer_state(void) {
             oled_write_ln_P(PSTR("Navigation"), false);
             break;
         case L_ACCENTS:
-            oled_write_ln_P(PSTR("Accents"), false);
+            oled_write_ln_P(PSTR("Symbols"), false);
             break;
         case L_PROGRAMMING:
             oled_write_ln_P(PSTR("Programming"), false);
@@ -138,13 +148,13 @@ void oled_render_layer_state(void) {
             oled_write_ln_P(PSTR("Adjust"), false);
             break;
         case L_NUMBERS_2:
-            oled_write_ln_P(PSTR("Numbers 2"), false);
+            oled_write_ln_P(PSTR("Num 2"), false);
             break;
         case L_CONFIG:
             oled_write_ln_P(PSTR("Config"), false);
             break;
         default:
-            oled_write_ln_P(PSTR("Undefined"), false);
+            oled_write_ln_P(PSTR("Undef"), false);
             break;
     }
 }
@@ -168,38 +178,21 @@ void oled_render_modifiers(void) {
 
     if ((get_mods() & (MOD_BIT(KC_LSFT))) == MOD_BIT(KC_LSFT)) {
         oled_write_P(PSTR("LSft, "), false);
-
     }
 
     oled_write_ln_P(PSTR(""), false);
 }
 
-char keylog_str[24] = {};
+void oled_render_rgb(void) {
+    if (timer_elapsed(rgb_timer) < 1000 && rgblight_is_enabled()) {
+        char buf[22];
+        snprintf(buf, sizeof(buf), "H: %d, S: %d, V: %d",
+                 rgblight_get_hue(),
+                 rgblight_get_sat(),
+                 rgblight_get_val());
+        oled_write_ln(buf, false);
+    }
 
-const char code_to_name[60] = {
-    ' ', ' ', ' ', ' ', 'a', 'b', 'c', 'd', 'e', 'f',
-    'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p',
-    'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-    '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
-    'R', 'E', 'B', 'T', '_', '-', '=', '[', ']', '\\',
-    '#', ';', '\'', '`', ',', '.', '/', ' ', ' ', ' '};
-
-void set_keylog(uint16_t keycode, keyrecord_t *record) {
-  char name = ' ';
-    if ((keycode >= QK_MOD_TAP && keycode <= QK_MOD_TAP_MAX) ||
-        (keycode >= QK_LAYER_TAP && keycode <= QK_LAYER_TAP_MAX)) { keycode = keycode & 0xFF; }
-  if (keycode < 60) {
-    name = code_to_name[keycode];
-  }
-
-  // update keylog
-  snprintf(keylog_str, sizeof(keylog_str), "%dx%d, k%2d : %c",
-           record->event.key.row, record->event.key.col,
-           keycode, name);
-}
-
-void oled_render_keylog(void) {
-    oled_write(keylog_str, false);
 }
 
 void render_bootmagic_status(bool status) {
@@ -218,11 +211,7 @@ void render_bootmagic_status(bool status) {
 }
 
 void oled_render_logo(void) {
-    static const char PROGMEM crkbd_logo[] = {
-        0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d, 0x8e, 0x8f, 0x90, 0x91, 0x92, 0x93, 0x94,
-        0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0xad, 0xae, 0xaf, 0xb0, 0xb1, 0xb2, 0xb3, 0xb4,
-        0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 0xc8, 0xc9, 0xca, 0xcb, 0xcc, 0xcd, 0xce, 0xcf, 0xd0, 0xd1, 0xd2, 0xd3, 0xd4,
-        0};
+    static const char PROGMEM crkbd_logo[] = {0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d, 0x8e, 0x8f, 0x90, 0x91, 0x92, 0x93, 0x94, 0xa0, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0xad, 0xae, 0xaf, 0xb0, 0xb1, 0xb2, 0xb3, 0xb4, 0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 0xc8, 0xc9, 0xca, 0xcb, 0xcc, 0xcd, 0xce, 0xcf, 0xd0, 0xd1, 0xd2, 0xd3, 0xd4, 0};
     oled_write_P(crkbd_logo, false);
 }
 
@@ -230,17 +219,36 @@ bool oled_task_user(void) {
     if (is_keyboard_master()) {
         oled_render_layer_state();
         oled_render_modifiers();
-        oled_render_keylog();
+        oled_render_rgb();
     } else {
         oled_render_logo();
     }
     return false;
 }
+#endif // OLED_ENABLE
+
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-  if (record->event.pressed) {
-    set_keylog(keycode, record);
-  }
-  return true;
+    switch (keycode) {
+        case CTRL_C:
+            if (record->event.pressed) {
+                SEND_STRING(SS_LCTL("c"));
+            }
+            return false;
+        case CTRL_V:
+            if (record->event.pressed) {
+                SEND_STRING(SS_LCTL("v"));
+            }
+            return false;
+        case RGB_SAI:
+        case RGB_SAD:
+        case RGB_VAI:
+        case RGB_VAD:
+        case RGB_HUI:
+        case RGB_HUD:
+            rgb_timer = record->event.time;
+            break;
+    }
+
+    return true;
 }
-#endif // OLED_ENABLE

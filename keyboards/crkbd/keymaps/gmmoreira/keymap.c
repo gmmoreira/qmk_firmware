@@ -160,39 +160,36 @@ void oled_render_layer_state(void) {
 }
 
 void oled_render_modifiers(void) {
-    oled_write_P(PSTR("Mods: "), false);
+    oled_write_P(PSTR("M: "), false);
 
     if (is_caps_word_on()) {
-        oled_write_P(PSTR("Caps Word, "), false);
+        oled_write_P(PSTR("CW, "), false);
     }
 
     // https://github.com/qmk/qmk_firmware/blob/master/docs/feature_advanced_keycodes.md
     // could also get_oneshot_mods()
     if ((get_mods() & (MOD_BIT(KC_LCTL))) == MOD_BIT(KC_LCTL)) {
-        oled_write_P(PSTR("LCtl, "), false);
+        oled_write_P(PSTR("C"), false);
     }
 
     if ((get_mods() & (MOD_BIT(KC_LALT))) == MOD_BIT(KC_LALT)) {
-        oled_write_P(PSTR("LAlt, "), false);
+        oled_write_P(PSTR("A"), false);
     }
 
     if ((get_mods() & (MOD_BIT(KC_LSFT))) == MOD_BIT(KC_LSFT)) {
-        oled_write_P(PSTR("LSft, "), false);
+        oled_write_P(PSTR("S"), false);
     }
 
     oled_write_ln_P(PSTR(""), false);
 }
 
 void oled_render_rgb(void) {
-    if (timer_elapsed(rgb_timer) < 1000 && rgblight_is_enabled()) {
-        char buf[22];
-        snprintf(buf, sizeof(buf), "H: %d, S: %d, V: %d",
-                 rgblight_get_hue(),
-                 rgblight_get_sat(),
-                 rgblight_get_val());
+    char     buf[30];
+    uint16_t elapsed = timer_elapsed(rgb_timer);
+    if (elapsed < 1000 && rgblight_is_enabled()) {
+        snprintf(buf, sizeof(buf), "H: %d, S: %d, V: %d", rgblight_get_hue(), rgblight_get_sat(), rgblight_get_val());
         oled_write_ln(buf, false);
     }
-
 }
 
 void render_bootmagic_status(bool status) {
@@ -226,7 +223,6 @@ bool oled_task_user(void) {
     return false;
 }
 #endif // OLED_ENABLE
-
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {

@@ -37,14 +37,12 @@ enum custom_keycodes { // Make sure have the awesome keycode ready
     CTRL_V,
 };
 
-uint16_t rgb_timer;
-
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_QWERTY] = LAYOUT_split_3x6_3(
         KC_TAB, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
         KC_LCTL, LSFT_T(KC_A), LT(L_FUNCTION, KC_S), LT(L_MOUSE, KC_D), LT(L_ACCENTS, KC_F), KC_G, KC_H, LT(L_PROGRAMMING, KC_J), LT(L_NAVIGATION, KC_K), LT(L_NUMBERS, KC_L), LSFT_T(KC_SCLN), KC_QUOT,
-        OSM(MOD_LSFT), KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
+        KC_LSFT, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
         KC_LGUI, KC_TAB, KC_SPC, KC_ENT, MO(L_ADJUST), KC_LGUI),
 
     [L_COLEMAK] = LAYOUT_split_3x6_3(
@@ -181,14 +179,15 @@ void oled_render_modifiers(void) {
     oled_write_ln_P(PSTR(""), false);
 }
 
+#ifdef RGBLIGHT_ENABLE
 void oled_render_rgb(void) {
-    char     buf[30];
-    uint16_t elapsed = timer_elapsed(rgb_timer);
-    if (elapsed < 1000 && rgblight_is_enabled()) {
+    char buf[30];
+    if (rgblight_is_enabled()) {
         snprintf(buf, sizeof(buf), "H: %d, S: %d, V: %d", rgblight_get_hue(), rgblight_get_sat(), rgblight_get_val());
         oled_write_ln(buf, false);
     }
 }
+#endif // RGBLIGHT_ENABLE
 
 void render_bootmagic_status(bool status) {
     /* Show Ctrl-Gui Swap options */
@@ -214,7 +213,9 @@ bool oled_task_user(void) {
     if (is_keyboard_master()) {
         oled_render_layer_state();
         oled_render_modifiers();
+#ifdef RGBLIGHT_ENABLE
         oled_render_rgb();
+#endif // RGBLIGHT_ENABLE
     } else {
         oled_render_logo();
     }
@@ -234,14 +235,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 SEND_STRING(SS_LCTL("v"));
             }
             return false;
-        case RGB_SAI:
-        case RGB_SAD:
-        case RGB_VAI:
-        case RGB_VAD:
-        case RGB_HUI:
-        case RGB_HUD:
-            rgb_timer = record->event.time;
-            break;
     }
 
     return true;

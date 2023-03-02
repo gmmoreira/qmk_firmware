@@ -159,7 +159,7 @@ void oled_render_layer_state(void) {
 
 void oled_render_modifiers(void) {
     if (is_caps_word_on()) {
-        oled_write_P(PSTR("CW, "), false);
+        oled_write_P(PSTR("CW "), false);
     }
 
     // https://github.com/qmk/qmk_firmware/blob/master/docs/feature_advanced_keycodes.md
@@ -180,11 +180,16 @@ void oled_render_modifiers(void) {
 }
 
 #ifdef RGBLIGHT_ENABLE
+// https://docs.qmk.fm/#/squeezing_avr?id=oled-tweaks
 void oled_render_rgb(void) {
-    char buf[30];
     if (rgblight_is_enabled()) {
-        snprintf(buf, sizeof(buf), "H: %d, S: %d, V: %d", rgblight_get_hue(), rgblight_get_sat(), rgblight_get_val());
-        oled_write_ln(buf, false);
+        oled_write_P(PSTR("H: "), false);
+        oled_write(get_u8_str(rgblight_get_hue(), '0'), false);
+        oled_write_P(PSTR("S: "), false);
+        oled_write(get_u8_str(rgblight_get_sat(), '0'), false);
+        oled_write_P(PSTR("V: "), false);
+        oled_write(get_u8_str(rgblight_get_val(), '0'), false);
+        oled_write_P(PSTR("\n"), false);
     }
 }
 #endif // RGBLIGHT_ENABLE

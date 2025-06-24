@@ -40,70 +40,136 @@ enum custom_keycodes { // Make sure have the awesome keycode ready
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_QWERTY] = LAYOUT_split_3x6_3(
-        KC_TAB, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
-        KC_LSFT, LSFT_T(KC_A), LT(L_FUNCTION, KC_S), LT(L_MOUSE, KC_D), LT(L_ACCENTS, KC_F), KC_G, KC_H, LT(L_PROGRAMMING, KC_J), LT(L_NAVIGATION, KC_K), LT(L_ADJUST, KC_L), LSFT_T(KC_SCLN), KC_QUOT,
-        KC_LCTL, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
-        KC_LGUI, KC_TAB, KC_SPC, KC_ENT, MO(L_NUMBERS_2), KC_LGUI),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+       KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                         KC_Y,    KC_U,    KC_I,    KC_O,   KC_P,  KC_BSPC,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_LSFT,LSFT_T(KC_A),LT(L_FUNCTION,KC_S),LT(L_MOUSE,KC_D),LT(L_ACCENTS,KC_F),KC_G,    KC_H,LT(L_PROGRAMMING,KC_J),LT(L_NAVIGATION,KC_K),LT(L_ADJUST,KC_L),LSFT_T(KC_SCLN),KC_QUOT,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_LCTL,    KC_Z,LCTL_T(KC_X),LALT_T(KC_C),    KC_V,    KC_B,                         KC_N,    KC_M,LALT_T(KC_COMM),LCTL_T(KC_DOT), KC_SLSH,  KC_ESC,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_LGUI,  KC_TAB,  KC_SPC,     KC_ENT,MO(L_NUMBERS_2),KC_LGUI
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_COLEMAK] = LAYOUT_split_3x6_3(
-        KC_TAB, KC_Q, KC_W, KC_F, KC_P, KC_B, KC_J, KC_L, KC_U, KC_Y, KC_SCLN, KC_BSPC,
-        KC_LSFT, LSFT_T(KC_A), LT(L_FUNCTION, KC_R), LT(L_MOUSE, KC_S), LT(L_ACCENTS, KC_T), KC_G, KC_M, LT(L_PROGRAMMING, KC_N), LT(L_NAVIGATION, KC_E), LT(L_NUMBERS, KC_I), LSFT_T(KC_O), KC_QUOT,
-        KC_LCTL, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_D, KC_V, KC_K, KC_H, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
-        KC_LGUI, KC_TAB, KC_SPC, KC_ENT, MO(L_NUMBERS_2), KC_LGUI),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+       KC_TAB,    KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                         KC_J,    KC_L,    KC_U,    KC_Y, KC_SCLN, KC_BSPC,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_LSFT,LSFT_T(KC_A),LT(L_FUNCTION,KC_R),LT(L_MOUSE,KC_S),LT(L_ACCENTS,KC_T),KC_G,    KC_M,LT(L_PROGRAMMING,KC_N),LT(L_NAVIGATION,KC_E),LT(L_NUMBERS,KC_I),LSFT_T(KC_O),KC_QUOT,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_LCTL,    KC_Z,LCTL_T(KC_X),LALT_T(KC_C),    KC_D,    KC_V,                         KC_K,    KC_H,LALT_T(KC_COMM),LCTL_T(KC_DOT), KC_SLSH,  KC_ESC,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_LGUI,  KC_TAB,  KC_SPC,     KC_ENT,MO(L_NUMBERS_2),KC_LGUI
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_MOUSE] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_WH_U, KC_BTN2, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_BTN2, KC_NO, KC_BTN1, KC_TRNS, KC_MS_L, KC_MS_D, KC_MS_U, KC_MS_R, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_WH_L, KC_WH_D, KC_WH_R, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_TRNS, KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,  KC_BTN1,  KC_WH_U,  KC_BTN2, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS,  KC_BTN2,   KC_NO,  KC_BTN1, KC_TRNS,                       KC_MS_L,  KC_MS_D,  KC_MS_U,  KC_MS_R, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,  KC_WH_L,  KC_WH_D,  KC_WH_R, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS, KC_TRNS,     KC_BTN1, KC_TRNS, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_NAVIGATION] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_LEFT, KC_UP, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_LGUI, KC_NO, LCTL(KC_LALT), LCA(KC_LSFT), KC_LSFT,
-        KC_TRNS, KC_TRNS, KC_HOME, KC_PGDN, KC_END, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LCTL, KC_LALT, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_LSFT, KC_LALT, KC_LCTL),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS,  KC_PGUP, KC_TRNS, KC_TRNS,                      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,  KC_LEFT,   KC_UP,  KC_DOWN,  KC_RGHT, KC_TRNS,                      KC_TRNS,  KC_LGUI,   KC_NO,LCTL(KC_LALT),LCA(KC_LSFT),KC_LSFT,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS,  KC_HOME,  KC_PGDN,   KC_END, KC_TRNS,                      KC_TRNS, KC_TRNS, KC_TRNS,  KC_LCTL,  KC_LALT, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS, KC_TRNS,     KC_LSFT,  KC_LALT,  KC_LCTL
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_ACCENTS] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_UNDS, KC_PIPE, KC_QUOT, KC_6, KC_TRNS,
-        KC_TRNS, KC_CIRC, KC_ASTR, KC_AMPR, KC_NO, KC_TRNS, KC_HASH, KC_TILD, KC_SLSH, KC_DQUO, KC_DLR, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_MINS, KC_BSLS, KC_GRV, KC_COMM, KC_TRNS,
-        KC_TRNS, RGB_RMOD, KC_TRNS, KC_TRNS, OSM(MOD_RALT), KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,  KC_UNDS,  KC_PIPE,  KC_QUOT,    KC_6, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,  KC_CIRC,  KC_ASTR,  KC_AMPR,   KC_NO, KC_TRNS,                       KC_HASH,  KC_TILD,  KC_SLSH,  KC_DQUO,   KC_DLR, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,  KC_MINS,  KC_BSLS,   KC_GRV,  KC_COMM, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS,RGB_RMOD, KC_TRNS,     KC_TRNS,OSM(MOD_RALT),KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_PROGRAMMING] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_COLN, KC_LT, KC_GT, KC_SCLN, KC_TRNS, KC_TRNS, KC_MPLY, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_LCBR, KC_RCBR, KC_LPRN, KC_RPRN, KC_AT, KC_TRNS, KC_NO, KC_EQL, KC_PLUS, KC_PERC, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_EXLM, KC_LBRC, KC_RBRC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LCTL, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_VOLD, KC_MPRV, KC_MNXT, KC_VOLU, KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS,  KC_COLN,   KC_LT,   KC_GT,  KC_SCLN,                      KC_TRNS, KC_TRNS,  KC_MPLY, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,  KC_LCBR,  KC_RCBR,  KC_LPRN,  KC_RPRN,   KC_AT,                      KC_TRNS,   KC_NO,   KC_EQL,  KC_PLUS,  KC_PERC, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS,  KC_EXLM,  KC_LBRC,  KC_RBRC, KC_TRNS,                      KC_TRNS, KC_TRNS, KC_TRNS,  KC_LCTL, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS,  KC_VOLD,  KC_MPRV,     KC_MNXT,  KC_VOLU, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_FUNCTION] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F7, KC_F8, KC_F9, KC_F10, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_NO, LCTL(KC_LALT), KC_LALT, KC_TRNS, KC_TRNS, KC_F4, KC_F5, KC_F6, KC_F11, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F1, KC_F2, KC_F3, KC_F12, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_LCTL, KC_LSFT, KC_TRNS, KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,   KC_F7,   KC_F8,   KC_F9,  KC_F10, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS,   KC_NO,LCTL(KC_LALT),KC_LALT, KC_TRNS,                      KC_TRNS,   KC_F4,   KC_F5,   KC_F6,  KC_F11, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,   KC_F1,   KC_F2,   KC_F3,  KC_F12, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS,  KC_LCTL,     KC_LSFT, KC_TRNS, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_NUMBERS] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_PSLS, KC_7, KC_8, KC_9, KC_PPLS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_0, KC_1, KC_2, KC_3, KC_PMNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_LSFT, KC_TRNS,
-        KC_TRNS, KC_PAST, KC_4, KC_5, KC_6, KC_PEQL, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS,  KC_PSLS,    KC_7,    KC_8,    KC_9,  KC_PPLS,                      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,    KC_0,    KC_1,    KC_2,    KC_3,  KC_PMNS,                      KC_TRNS, KC_TRNS, KC_TRNS,   KC_NO,  KC_LSFT, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,  KC_PAST,    KC_4,    KC_5,    KC_6,  KC_PEQL,                      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS, KC_TRNS,  KC_LGUI
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_ADJUST] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_COLN, KC_ESC, KC_EXLM, KC_TRNS, KC_PRINT_SCREEN, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_PERC, KC_SLSH, KC_ENT, KC_TRNS, DF(L_COLEMAK), KC_LGUI, KC_INS, KC_NO, KC_LSFT, QK_BOOT,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, DF(L_QWERTY), KC_TRNS, KC_LALT, KC_LCTL, KC_TRNS, KC_TRNS,
-        KC_TRNS, MO(L_CONFIG), MO(L_NUMBERS_2), KC_BSPC, KC_DEL, KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS,  KC_COLN,   KC_ESC,  KC_EXLM,                      KC_TRNS,KC_PRINT_SCREEN,KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS,  KC_PERC,  KC_SLSH,   KC_ENT, KC_TRNS,                      DF(L_COLEMAK),KC_LGUI,  KC_INS,   KC_NO,  KC_LSFT, QK_BOOT,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      DF(L_QWERTY),KC_TRNS,  KC_LALT,  KC_LCTL, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS,MO(L_CONFIG),MO(L_NUMBERS_2),KC_BSPC,  KC_DEL, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_NUMBERS_2] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_COMM, KC_DOT, KC_SLSH, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_TRNS),
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS, KC_TRNS,  KC_COMM,   KC_DOT,  KC_SLSH, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS, KC_TRNS, KC_TRNS,     KC_TRNS,   KC_NO, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  ),
 
     [L_CONFIG] = LAYOUT_split_3x6_3(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_RMOD, RGB_SAI, RGB_MOD, RGB_M_P, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_HUD, RGB_VAD, RGB_VAI, RGB_HUI, RGB_TOG, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, RGB_SAD, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_NO, KC_TRNS, KC_TRNS, KC_NO, KC_TRNS)
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS, RGB_RMOD, RGB_SAI, RGB_MOD, RGB_M_P, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      RGB_HUD,  RGB_VAD,  RGB_VAI,  RGB_HUI,  RGB_TOG, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS, KC_TRNS,  RGB_SAD, KC_TRNS, KC_TRNS, KC_TRNS,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          KC_TRNS,   KC_NO, KC_TRNS,     KC_TRNS,   KC_NO, KC_TRNS
+                                      //`--------------------------'  `--------------------------'
+  )
 };
 // clang-format on
 

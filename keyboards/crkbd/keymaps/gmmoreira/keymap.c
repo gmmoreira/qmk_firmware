@@ -41,14 +41,14 @@ enum custom_keycodes { // Make sure have the awesome keycode ready
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_QWERTY] = LAYOUT_split_3x6_3(
         KC_TAB, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
-        KC_LCTL, LSFT_T(KC_A), LT(L_FUNCTION, KC_S), LT(L_MOUSE, KC_D), LT(L_ACCENTS, KC_F), KC_G, KC_H, LT(L_PROGRAMMING, KC_J), LT(L_NAVIGATION, KC_K), LT(L_ADJUST, KC_L), LSFT_T(KC_SCLN), KC_QUOT,
-        KC_LSFT, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
+        KC_LSFT, LSFT_T(KC_A), LT(L_FUNCTION, KC_S), LT(L_MOUSE, KC_D), LT(L_ACCENTS, KC_F), KC_G, KC_H, LT(L_PROGRAMMING, KC_J), LT(L_NAVIGATION, KC_K), LT(L_ADJUST, KC_L), LSFT_T(KC_SCLN), KC_QUOT,
+        KC_LCTL, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_V, KC_B, KC_N, KC_M, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
         KC_LGUI, KC_TAB, KC_SPC, KC_ENT, MO(L_NUMBERS_2), KC_LGUI),
 
     [L_COLEMAK] = LAYOUT_split_3x6_3(
         KC_TAB, KC_Q, KC_W, KC_F, KC_P, KC_B, KC_J, KC_L, KC_U, KC_Y, KC_SCLN, KC_BSPC,
-        KC_LCTL, LSFT_T(KC_A), LT(L_FUNCTION, KC_R), LT(L_MOUSE, KC_S), LT(L_ACCENTS, KC_T), KC_G, KC_M, LT(L_PROGRAMMING, KC_N), LT(L_NAVIGATION, KC_E), LT(L_NUMBERS, KC_I), LSFT_T(KC_O), KC_QUOT,
-        KC_LSFT, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_D, KC_V, KC_K, KC_H, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
+        KC_LSFT, LSFT_T(KC_A), LT(L_FUNCTION, KC_R), LT(L_MOUSE, KC_S), LT(L_ACCENTS, KC_T), KC_G, KC_M, LT(L_PROGRAMMING, KC_N), LT(L_NAVIGATION, KC_E), LT(L_NUMBERS, KC_I), LSFT_T(KC_O), KC_QUOT,
+        KC_LCTL, KC_Z, LCTL_T(KC_X), LALT_T(KC_C), KC_D, KC_V, KC_K, KC_H, LALT_T(KC_COMM), LCTL_T(KC_DOT), KC_SLSH, KC_ESC,
         KC_LGUI, KC_TAB, KC_SPC, KC_ENT, MO(L_NUMBERS_2), KC_LGUI),
 
     [L_MOUSE] = LAYOUT_split_3x6_3(
@@ -60,7 +60,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_NAVIGATION] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_LEFT, KC_UP, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS, KC_LGUI, KC_NO, LCTL(KC_LALT), LCA(KC_LSFT), KC_LSFT,
-        KC_TRNS, KC_TRNS, KC_HOME, KC_PGDN, KC_END, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_HOME, KC_PGDN, KC_END, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LCTL, KC_LALT, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_LSFT, KC_LALT, KC_LCTL),
 
     [L_ACCENTS] = LAYOUT_split_3x6_3(
@@ -72,14 +72,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_PROGRAMMING] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_TRNS, KC_COLN, KC_LT, KC_GT, KC_SCLN, KC_TRNS, KC_TRNS, KC_MPLY, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_LCBR, KC_RCBR, KC_LPRN, KC_RPRN, KC_AT, KC_TRNS, KC_NO, KC_EQL, KC_PLUS, KC_PERC, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_EXLM, KC_LBRC, KC_RBRC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_EXLM, KC_LBRC, KC_RBRC, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LCTL, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_VOLD, KC_MPRV, KC_MNXT, KC_VOLU, KC_TRNS),
 
     [L_FUNCTION] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F7, KC_F8, KC_F9, KC_F10, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_NO, LCTL(KC_LALT), KC_LALT, KC_TRNS, KC_TRNS, KC_F4, KC_F5, KC_F6, KC_F11, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_F1, KC_F2, KC_F3, KC_F12, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS),
+        KC_TRNS, KC_TRNS, KC_LCTL, KC_LSFT, KC_TRNS, KC_TRNS),
 
     [L_NUMBERS] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_PSLS, KC_7, KC_8, KC_9, KC_PPLS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -89,8 +89,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [L_ADJUST] = LAYOUT_split_3x6_3(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_COLN, KC_ESC, KC_EXLM, KC_TRNS, KC_PRINT_SCREEN, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_PERC, KC_SLSH, KC_ENT, KC_TRNS, DF(L_COLEMAK), KC_LGUI, KC_TRNS, KC_NO, KC_LSFT, QK_BOOT,
-        KC_TRNS, KC_TRNS, KC_TRNS, CTRL_C, CTRL_V, KC_TRNS, DF(L_QWERTY), KC_TRNS, KC_LALT, KC_LCTL, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_PERC, KC_SLSH, KC_ENT, KC_TRNS, DF(L_COLEMAK), KC_LGUI, KC_INS, KC_NO, KC_LSFT, QK_BOOT,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, DF(L_QWERTY), KC_TRNS, KC_LALT, KC_LCTL, KC_TRNS, KC_TRNS,
         KC_TRNS, MO(L_CONFIG), MO(L_NUMBERS_2), KC_BSPC, KC_DEL, KC_TRNS),
 
     [L_NUMBERS_2] = LAYOUT_split_3x6_3(
@@ -179,7 +179,7 @@ void oled_render_modifiers(void) {
     oled_write_ln_P(PSTR(""), false);
 }
 
-#ifdef RGBLIGHT_ENABLE
+#    ifdef RGBLIGHT_ENABLE
 // https://docs.qmk.fm/#/squeezing_avr?id=oled-tweaks
 void oled_render_rgb(void) {
     if (rgblight_is_enabled()) {
@@ -192,7 +192,7 @@ void oled_render_rgb(void) {
         oled_write_P(PSTR("\n"), false);
     }
 }
-#endif // RGBLIGHT_ENABLE
+#    endif // RGBLIGHT_ENABLE
 
 void render_bootmagic_status(bool status) {
     /* Show Ctrl-Gui Swap options */
@@ -218,9 +218,9 @@ bool oled_task_user(void) {
     if (is_keyboard_master()) {
         oled_render_layer_state();
         oled_render_modifiers();
-#ifdef RGBLIGHT_ENABLE
+#    ifdef RGBLIGHT_ENABLE
         oled_render_rgb();
-#endif // RGBLIGHT_ENABLE
+#    endif // RGBLIGHT_ENABLE
     } else {
         oled_render_logo();
     }
@@ -228,19 +228,19 @@ bool oled_task_user(void) {
 }
 #endif // OLED_ENABLE
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case CTRL_C:
-            if (record->event.pressed) {
-                SEND_STRING(SS_LCTL("c"));
-            }
-            return false;
-        case CTRL_V:
-            if (record->event.pressed) {
-                SEND_STRING(SS_LCTL("v"));
-            }
-            return false;
-    }
-
-    return true;
-}
+// bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+//     switch (keycode) {
+//         case CTRL_C:
+//             if (record->event.pressed) {
+//                 SEND_STRING(SS_LCTL("c"));
+//             }
+//             return false;
+//         case CTRL_V:
+//             if (record->event.pressed) {
+//                 SEND_STRING(SS_LCTL("v"));
+//             }
+//             return false;
+//     }
+//
+//     return true;
+// }

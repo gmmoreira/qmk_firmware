@@ -101,13 +101,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [L_PROGRAMMING] = LAYOUT_split_3x6_3(
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      KC_TRNS, KC_TRNS,  KC_COLN,   KC_LT,   KC_GT,  KC_SCLN,                      KC_TRNS, KC_TRNS,  KC_MPLY, KC_TRNS, KC_TRNS, KC_TRNS,
+      KC_TRNS, KC_TRNS,  KC_COLN,   KC_LT,   KC_GT,  KC_SCLN,                      KC_TRNS, KC_TRNS,  KC_MPLY, KC_MINS, KC_TRNS, KC_TRNS,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       KC_TRNS,  KC_LCBR,  KC_RCBR,  KC_LPRN,  KC_RPRN,   KC_AT,                      KC_TRNS,   KC_NO,   KC_EQL,  KC_PLUS,  KC_PERC, KC_TRNS,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       KC_TRNS, KC_TRNS,  KC_EXLM,  KC_LBRC,  KC_RBRC, KC_TRNS,                      KC_TRNS, KC_TRNS, KC_TRNS,  KC_LCTL, KC_TRNS, KC_TRNS,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          KC_TRNS,  KC_VOLD,  KC_MPRV,     KC_MNXT,  KC_VOLU, KC_TRNS
+                                          KC_TRNS,  KC_LCTL,  KC_MPRV,     KC_MNXT,  KC_LALT, KC_TRNS
                                       //`--------------------------'  `--------------------------'
   ),
 
@@ -119,7 +119,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      KC_TRNS,   KC_F1,   KC_F2,   KC_F3,  KC_F12, KC_TRNS,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          KC_TRNS, KC_TRNS,  KC_LCTL,     KC_LSFT, KC_TRNS, KC_TRNS
+                                          KC_TRNS, KC_VOLD,  KC_LCTL,     KC_LSFT, KC_VOLU, KC_TRNS
                                       //`--------------------------'  `--------------------------'
   ),
 
@@ -141,7 +141,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       KC_TRNS, KC_TRNS,  KC_PERC,  KC_SLSH,   KC_ENT, KC_TRNS,                      DF(L_COLEMAK),KC_LGUI,  KC_INS,   KC_NO,  KC_LSFT, QK_BOOT,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      DF(L_QWERTY),KC_TRNS,  KC_LALT,  KC_LCTL, KC_TRNS, KC_TRNS,
+      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                      DF(L_QWERTY),KC_LCTL,  KC_LALT,  KC_TRNS, KC_TRNS, KC_TRNS,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                           KC_TRNS,MO(L_CONFIG),MO(L_NUMBERS_2),KC_BSPC,  KC_DEL, KC_TRNS
                                       //`--------------------------'  `--------------------------'
